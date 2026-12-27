@@ -1,0 +1,16 @@
+{
+  "name": "fine-print",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "node tools/build.mjs",
+    "test": "node --test"
+  },
+  "devDependencies": {
+    "@fontsource-variable/public-sans": "^6.0.0",
+    "@fontsource-variable/stix-two-text": "^6.0.0",
+    "@fontsource/nanum-pen-script": "^6.0.0",
+    "esbuild": "^0.28.2",
+    "pdfjs-dist": "^6.5.438"
+  }
+}

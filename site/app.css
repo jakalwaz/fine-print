@@ -1,0 +1,105 @@
+@font-face { font-family: 'STIX Two Text'; src: url(fonts/stix-two-text.woff2) format('woff2'); font-weight: 400 700; font-display: swap; }
+@font-face { font-family: 'Public Sans'; src: url(fonts/public-sans.woff2) format('woff2'); font-weight: 100 900; font-display: swap; }
+@font-face { font-family: 'Nanum Pen Script'; src: url(fonts/nanum-pen-script.woff2) format('woff2'); font-display: swap; }
+/* A white contract lies on a yellow legal pad. Everything sits on the pad's ruled lines: --line. */
+:root {
+  --paper: #fff; --pad: #ffec85; --rule: #a9cbd6; --ink: #17203f; --biro: #2339a8; --pen: #b80f2e; --marker: #ffa9d2; --marker-on: #ff7ab8;
+  --line: 1.75rem; --contract: 'STIX Two Text', 'Times New Roman', serif; --hand: 'Nanum Pen Script', cursive;
+  --ruled: repeating-linear-gradient(transparent 0 calc(var(--line) - 1px), var(--rule) calc(var(--line) - 1px) var(--line));
+  color-scheme: light;
+}
+* { box-sizing: border-box; margin: 0; }
+[hidden] { display: none !important; }
+html { scroll-padding-top: 5rem; }
+body { background: var(--pad); color: var(--ink); font: 400 1rem/var(--line) 'Public Sans', sans-serif; -webkit-tap-highlight-color: transparent; }
+[data-view="start"] #reading, [data-view="reading"] #start { display: none; }
+button, textarea, input { font: inherit; color: inherit; }
+button { min-height: 2.75rem; padding: .3rem 1.1rem; background: var(--paper); border: 1.5px solid var(--ink); border-radius: 2px; font-weight: 600; cursor: pointer; }
+button:hover { background: #e6ebff; }
+button:disabled { opacity: .5; cursor: default; }
+.main { background: var(--biro); border-color: var(--biro); color: #fff; }
+.main:hover { background: var(--ink); }
+:focus-visible { outline: 3px solid var(--biro); outline-offset: 3px; }
+mark { color: inherit; background: var(--marker); border-radius: .5em .15em .4em .2em; box-decoration-break: clone; -webkit-box-decoration-break: clone; padding: .06em .12em; margin: 0 -.12em; }
+mark.on { background: var(--marker-on); }
+.hand, .note h3, #gaps h3, h2 { font-family: var(--hand); font-weight: 400; color: var(--pen); }
+
+/* Start: one clause, already marked */
+#start { min-height: 100dvh; display: grid; grid-template-columns: minmax(0, 1.85fr) minmax(20rem, 1fr); }
+.sheet { background: var(--paper); padding: calc(var(--line) * 1.5) clamp(1.25rem, 5vw, 5rem); display: flex; flex-direction: column; }
+#start h1 { font: 700 1.25rem/var(--line) var(--contract); }
+.big { font: 400 clamp(2.3rem, 4.9vw, 4.9rem)/1.12 var(--contract); letter-spacing: -.022em; margin: calc(var(--line) * 1.5) 0 calc(var(--line) * 2); max-width: 15em; text-wrap: balance; }
+.big mark { border-radius: .2em .08em .16em .1em; background: linear-gradient(var(--marker), var(--marker)) no-repeat 0 / 100%; animation: swipe .9s .35s cubic-bezier(.5, 0, .2, 1) backwards; }
+@keyframes swipe { from { background-size: 0 100%; } }
+#form { flex: 1; display: flex; flex-direction: column; }
+label[for="text"] { font-weight: 600; margin-bottom: .5rem; }
+textarea { flex: 1; min-height: 9rem; width: 100%; resize: vertical; padding: .8rem 1rem; font: 1.05rem/var(--line) var(--contract); background: var(--paper); border: 1.5px solid var(--ink); border-radius: 0; }
+.buttons { display: flex; flex-wrap: wrap; gap: .75rem; margin-top: 1rem; }
+.promise { margin-top: .75rem; }
+#status { min-height: var(--line); }
+#status.bad { color: var(--pen); font-weight: 600; }
+.pad, .notes { background: var(--ruled), var(--pad); border-left: 4px double var(--pen); }
+.pad { padding: calc(var(--line) * 5) clamp(1.5rem, 3vw, 3rem) var(--line); }
+.pad p { max-width: 30rem; margin-bottom: var(--line); }
+.pad .hand { font-size: 3.9rem; line-height: calc(var(--line) * 2); margin-bottom: calc(var(--line) * 2); transform: rotate(-3deg); transform-origin: 0 100%; }
+
+/* Reading: paper on the left, notes on the pad beside the clause they belong to */
+nav { position: sticky; top: 0; z-index: 2; display: flex; flex-wrap: wrap; align-items: center; gap: .6rem .75rem; padding: .6rem clamp(1rem, 5vw, 5rem); background: var(--ink); color: #fff; }
+nav p { font-weight: 600; }
+nav a { color: #fff; text-underline-offset: 3px; margin-right: auto; }
+nav button { border-color: #fff; color: var(--ink); }
+nav button.main { background: var(--pad); border-color: var(--pad); color: var(--ink); }
+nav button.main:hover { background: #fff; }
+nav :focus-visible { outline-color: #fff; }
+.row { display: grid; grid-template-columns: minmax(0, 1.35fr) minmax(22rem, 1fr); }
+.clause { background: var(--paper); padding: 0 clamp(1.25rem, 5vw, 5rem) var(--line); font: 400 1.125rem/var(--line) var(--contract); overflow-wrap: anywhere; }
+p.clause { white-space: pre-line; }
+.clause > * { max-width: 42rem; }
+p.clause { padding-right: max(clamp(1.25rem, 5vw, 5rem), calc(100% - 42rem - 5rem)); }
+.top .clause { padding-top: calc(var(--line) * 2); }
+.top h1 { font: 700 1.75rem/calc(var(--line) * 1.5) var(--contract); outline: 0; margin-bottom: calc(var(--line) * .5); overflow-wrap: anywhere; }
+.top button { margin-bottom: .75rem; font: 600 1rem/var(--line) 'Public Sans', sans-serif; }
+.notes { padding: 0 clamp(1.25rem, 3vw, 3rem) 0 1.75rem; }
+.top .notes { padding-top: calc(var(--line) * 2); }
+.top .notes p { max-width: 30rem; }
+.top .notes p:not(:empty) { margin-bottom: var(--line); }
+#caution { font-weight: 600; }
+.note { max-width: 32rem; padding-bottom: var(--line); outline-offset: 6px; }
+.note h3, #gaps h3 { font-size: 2.15rem; line-height: var(--line); }
+q { line-height: 1; font-family: var(--contract); font-style: normal; font-weight: 600; overflow-wrap: anywhere; }
+summary { cursor: pointer; font-weight: 600; color: var(--biro); width: fit-content; }
+.ask { border-left: 3px solid var(--biro); padding-left: .8rem; }
+.plain { min-height: var(--line); padding: 0; border: 0; background: none; color: var(--biro); text-decoration: underline; text-underline-offset: 3px; }
+.plain:hover { background: none; color: var(--ink); }
+.tick { display: flex; align-items: center; gap: .5rem; width: fit-content; cursor: pointer; }
+.tick input { width: 1.1rem; height: 1.1rem; margin: 0; accent-color: var(--biro); }
+#missing, #email { padding: calc(var(--line) * 2) clamp(1.25rem, 5vw, 5rem); }
+#missing { background: var(--ruled), var(--pad); border-top: 1px solid var(--rule); }
+h2 { font-size: 3.2rem; line-height: calc(var(--line) * 2); margin-bottom: var(--line); }
+#gaps { list-style: none; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 21rem), 1fr)); gap: var(--line) 3rem; }
+#email { background: var(--paper); }
+#email > * { max-width: 46rem; }
+#email-text { white-space: pre-wrap; overflow-wrap: anywhere; font: 1.075rem/var(--line) var(--contract); margin: var(--line) 0; padding-left: 1.25rem; border-left: 4px double var(--pen); }
+#told { position: fixed; bottom: 1rem; left: 50%; translate: -50%; z-index: 3; background: var(--ink); color: #fff; padding: .4rem 1rem; max-width: calc(100vw - 2rem); }
+#told:empty { visibility: hidden; }
+#drop { position: fixed; inset: 0; z-index: 4; display: grid; place-items: center; background: var(--marker); font: 400 clamp(2.5rem, 7vw, 6rem)/1.1 var(--contract); pointer-events: none; }
+
+@media (max-width: 900px) {
+  #start, .row { grid-template-columns: minmax(0, 1fr); }
+  .sheet { padding-block: var(--line); }
+  .big { margin: var(--line) 0; }
+  .pad { padding-top: calc(var(--line) * 2); border-left: 0; border-top: 4px double var(--pen); }
+  .pad .hand { font-size: 3.2rem; margin-bottom: var(--line); }
+  p.clause { padding-right: 1.25rem; }
+  .row:not(.marked, .top) .notes { display: none; }
+  .notes { border-left: 0; padding: var(--line) 1.25rem 0; margin-bottom: 0; }
+  .top .notes { padding-top: var(--line); }
+  .notes + .clause, .marked + .row .clause, .top + #contract .row:first-child .clause { padding-top: var(--line); }
+  html { scroll-padding-top: 7rem; }
+  nav { gap: .5rem; padding: .5rem 1rem; }
+  nav p { width: 100%; line-height: 1.4; }
+  nav a { display: none; }
+  nav button { flex: 1 1 auto; padding: .2rem .5rem; }
+}
+@media (prefers-reduced-motion: no-preference) { html { scroll-behavior: smooth; } }
+@media (prefers-reduced-motion: reduce) { .big mark { animation: none; } }

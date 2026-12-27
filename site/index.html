@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; worker-src 'self'; style-src 'self'; font-src 'self'; img-src 'self' data:; connect-src 'none'; form-action 'none'; base-uri 'none'">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fine print: read a brand deal before you sign it</title>
+<meta name="description" content="Paste a brand deal and see the clauses that cost creators money, with a polite reply for each. Free, and nothing leaves your browser.">
+<meta name="theme-color" content="#ffffff">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath fill='%23fff' stroke='%2317203f' stroke-width='2' d='M5 2h22v28H5z'/%3E%3Cpath stroke='%23ff8fc4' stroke-width='7' d='M8 16h16'/%3E%3Cpath stroke='%2317203f' stroke-width='2' d='M9 9h14M9 16h14M9 23h9'/%3E%3C/svg%3E">
+<link rel="preload" href="fonts/stix-two-text.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="app.css">
+</head>
+<body data-view="start">
+<main id="start">
+  <div class="sheet">
+    <h1>Fine print</h1>
+    <p class="big">Brand may use the Content in all media, worldwide and <mark>in perpetuity</mark>.</p>
+    <form id="form">
+      <label for="text">Paste your brand deal here, or drop a PDF, DOCX or TXT anywhere on this page</label>
+      <textarea id="text" spellcheck="false" autocomplete="off"></textarea>
+      <div class="buttons">
+        <button type="submit" class="main">Mark it up</button>
+        <button type="button" id="choose">Choose a file</button>
+        <button type="button" id="sample">Try the sample</button>
+      </div>
+      <p class="promise">Your contract stays in this browser. There is no upload, no AI and no account.</p>
+      <p id="status" role="status"></p>
+    </form>
+  </div>
+  <div class="pad">
+    <p class="hand">That means forever.</p>
+    <p>Fine print goes through a brand deal and marks the clauses that cost creators money. Each one gets a plain explanation and a polite reply you can send back.</p>
+    <p>This is a reader's aid, not legal advice, and it can miss things. For a big deal, ask a lawyer.</p>
+  </div>
+</main>
+<main id="reading">
+  <nav aria-label="Marks">
+    <p id="tally"></p>
+    <a id="to-missing" href="#missing">See what is missing</a>
+    <button type="button" id="previous" aria-keyshortcuts="p">Previous</button>
+    <button type="button" id="next" aria-keyshortcuts="n">Next mark</button>
+    <button type="button" id="copy-top" class="main">Copy the email</button>
+  </nav>
+  <div class="row top">
+    <div class="clause"><h1 id="name" tabindex="-1"></h1><button type="button" id="another">Read another contract</button></div>
+    <div class="notes"><p id="caution"></p><p>This is a reader's aid, not legal advice, and it can miss things. Read the parts without marks too.</p></div>
+  </div>
+  <div id="contract"></div>
+  <section id="missing" aria-labelledby="missing-title">
+    <h2 id="missing-title">Not in this contract</h2>
+    <ul id="gaps"></ul>
+  </section>
+  <section id="email" aria-labelledby="email-title">
+    <h2 id="email-title">Your reply</h2>
+    <p>Everything you left ticked, as one email. Add names and check the wording before you send it.</p>
+    <div id="email-text"></div>
+    <button type="button" id="copy-email" class="main">Copy the email</button>
+  </section>
+</main>
+<p id="told" role="status"></p>
+<div id="drop" hidden><p>Let go to read it</p></div>
+<input type="file" id="file" accept=".pdf,.docx,.txt,application/pdf,text/plain" hidden>
+<script src="app.js"></script>
+</body>
+</html>
